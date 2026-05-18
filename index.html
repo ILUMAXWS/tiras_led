@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calculadora de despiece LED</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Tienda LED online</p>
+            <h1>Calculadora de despiece LED</h1>
+          </div>
+          <div class="project-metrics" id="summaryMetrics">
+            <span><strong>0 m</strong><small>Tira LED</small></span>
+            <span><strong>0 W</strong><small>Potencia</small></span>
+            <span><strong>0 €</strong><small>Importe</small></span>
+          </div>
+        </header>
+
+        <section class="panel project-panel" aria-labelledby="projectTitle">
+          <div class="panel-heading">
+            <div>
+              <h2 id="projectTitle">Proyecto</h2>
+              <p id="projectStatus">Listo para calcular</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="ghost-button" id="loadExample">Ejemplo</button>
+              <button type="button" class="ghost-button" id="resetRows">Limpiar</button>
+              <button type="button" class="primary-button" id="calculate">Calcular</button>
+            </div>
+          </div>
+
+          <div class="project-settings">
+            <label>
+              Nombre del proyecto
+              <input id="projectName" type="text" value="Instalación cliente" />
+            </label>
+            <label>
+              Margen fuentes
+              <span class="input-with-unit">
+                <input id="safetyMargin" type="number" min="0" max="60" step="5" value="20" />
+                <small>%</small>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="sectionsTitle">
+          <div class="panel-heading compact">
+            <div>
+              <h2 id="sectionsTitle">Tramos</h2>
+              <p id="sectionCount">1 tramo</p>
+            </div>
+            <button type="button" class="icon-button" id="addSection" title="Añadir tramo" aria-label="Añadir tramo">+</button>
+          </div>
+
+          <div class="sections-table" role="table" aria-label="Tramos LED">
+            <div class="section-row section-head" role="row">
+              <span>Zona</span>
+              <span>Nombre</span>
+              <span>Metros</span>
+              <span>Uds.</span>
+              <span>Tira LED</span>
+              <span>Perfil</span>
+              <span></span>
+            </div>
+            <div id="sectionsBody"></div>
+          </div>
+        </section>
+
+        <section class="results-grid" aria-live="polite">
+          <section class="panel" aria-labelledby="shoppingTitle">
+            <div class="panel-heading compact">
+              <div>
+                <h2 id="shoppingTitle">Lista de compra</h2>
+                <p id="shoppingSubtitle">Sin calcular</p>
+              </div>
+            </div>
+            <div id="shoppingList" class="empty-state">Introduce los tramos y calcula el despiece.</div>
+          </section>
+
+          <section class="panel" aria-labelledby="cutTitle">
+            <div class="panel-heading compact">
+              <div>
+                <h2 id="cutTitle">Plan de corte</h2>
+                <p id="cutSubtitle">Optimización por merma</p>
+              </div>
+            </div>
+            <div id="cutPlan" class="empty-state">Los rollos y barras aparecerán aquí.</div>
+          </section>
+        </section>
+      </section>
+
+      <aside class="side-panel">
+        <section class="panel led-visual" aria-label="Vista de producto">
+          <div class="led-strip">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <h2>Catálogo activo</h2>
+          <p id="catalogSummary">0 tiras, 0 perfiles, 0 fuentes</p>
+        </section>
+
+        <section class="panel catalog-panel" aria-labelledby="catalogTitle">
+          <div class="panel-heading compact">
+            <div>
+              <h2 id="catalogTitle">Productos</h2>
+              <p>Base demostración</p>
+            </div>
+          </div>
+          <div id="catalogView"></div>
+        </section>
+
+        <section class="panel warnings-panel" aria-labelledby="warningsTitle">
+          <div class="panel-heading compact">
+            <div>
+              <h2 id="warningsTitle">Avisos</h2>
+              <p id="warningCount">0 avisos</p>
+            </div>
+          </div>
+          <div id="warnings" class="empty-state">Sin avisos.</div>
+        </section>
+      </aside>
+    </main>
+  </body>
+</html>
